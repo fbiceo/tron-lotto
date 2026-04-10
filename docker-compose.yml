@@ -1,0 +1,14 @@
+services:
+  frontend:
+    # 預設使用 Node.js 開發環境的 Image
+    image: node:22-alpine
+    restart: unless-stopped
+    ports:
+      - "5173:5173" # Vite 預設的 dev server port
+    volumes:
+      # 把本機原始碼掛載進去，這樣存檔才會觸發 Hot Reload
+      - .:/app
+    working_dir: /app
+    # 開發環境下，啟動 Vite 開發伺服器，並允許從外部 (0.0.0.0) 連線
+    command: npm run dev -- --host 0.0.0.0
+    tty: true
